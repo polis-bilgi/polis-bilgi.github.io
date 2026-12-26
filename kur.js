@@ -1,0 +1,21 @@
+(()=>{
+const tam=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if('serviceWorker'in navigator&&location.protocol!=='file:'){
+  const eski=!!navigator.serviceWorker.controller,t0=Date.now();let yeni=0;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(document.hidden){if(yeni)location.reload()}else r.update().catch(()=>{})})).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!eski||yeni)return;yeni=1;if(Date.now()-t0<4000&&!document.querySelector('#q').value)location.reload()});
+}
+if(tam)return;
+let sus=0;try{sus=+localStorage.getItem('pb-kur')||0}catch{}
+if(Date.now()-sus<14*864e5)return;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(navigator.userAgent);
+if(!ios&&!and)return;
+const st=document.createElement('style');st.textContent='#kur{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;max-width:480px;margin:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #0a1f4a40;padding:14px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.4}#kur img{width:46px;height:46px;border-radius:11px;flex:none}#kur b{display:block;font-size:16px}#kur div{flex:1}#kur .ek{background:var(--bar);color:#fff;font-weight:700;border-radius:12px;padding:0 16px;min-height:44px}#kur .kp{width:44px;height:44px;margin:-6px -8px -6px 0;text-align:center;font-size:24px;color:var(--soft);flex:none}';document.head.append(st);
+const K=document.createElement('div');K.id='kur';K.setAttribute('role','region');K.setAttribute('aria-label','Telefona ekleme');
+K.innerHTML='<img src="simge/192.png" alt=""><div><b>Telefonuna ekle</b><span></span></div><button class="ek" hidden>Ekle</button><button class="kp" aria-label="Kapat">×</button>';
+K.querySelector('span').textContent=ios?'Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun.':'Tarayıcı menüsünden “Ana ekrana ekle”ye dokun.';
+const kapat=()=>{K.remove();try{localStorage.setItem('pb-kur',Date.now())}catch{}},goster=()=>{K.hidden=!!location.hash.slice(1)||!!document.querySelector('#q').value};
+K.querySelector('.kp').onclick=kapat;document.body.append(K);goster();addEventListener('hashchange',goster);document.querySelector('#q').addEventListener('input',goster);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=K.querySelector('.ek');b.hidden=false;K.querySelector('span').textContent='Tam ekran açılır, internetsiz çalışır.';b.onclick=async()=>{e.prompt();await e.userChoice;kapat()}});
+addEventListener('appinstalled',kapat);
+})();
