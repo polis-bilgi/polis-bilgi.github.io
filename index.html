@@ -40,7 +40,7 @@ h1{font-size:1.6em;line-height:1.2;font-weight:750;letter-spacing:-.01em;overflo
 .sub{color:var(--soft);font-size:16px;margin-top:6px}
 .nb+.p,.dr+.p{margin-top:14px}
 .gok{position:relative;color:#fff;margin:-22px calc(50% - 50vw) 0;padding-top:4px;text-align:center;overflow:hidden}.gok>*{position:relative}.gok img{display:block;width:min(200px,52vw);height:auto;margin:auto;filter:drop-shadow(0 12px 14px #00102e80)}.gok h1{font-size:min(1.95em,8.4vw);font-weight:800;margin-top:4px;text-shadow:0 1px 10px #03102e80}
-.est{color:#ffe7ad;font-weight:650;margin-top:3px;text-shadow:0 1px 6px #03102ea0}.shr svg{width:100%;height:212px;stroke-linecap:butt;stroke:none}.shr{margin-top:-6px}.gok .yld{position:absolute;inset:0}.yld svg{width:100%;height:220px;stroke:none}
+.anas #nm{visibility:hidden}.est{color:#ffe7ad;font-weight:650;font-size:.97em;line-height:1.4;margin:5px auto 0;padding:0 24px;max-width:24em;text-wrap:balance;text-shadow:0 1px 6px #03102ea0}.shr svg{width:100%;height:212px;stroke-linecap:butt;stroke:none}.shr{margin-top:-6px}.gok .yld{position:absolute;inset:0}.yld svg{width:100%;height:220px;stroke:none}
 .anas #hd{background:var(--gk)}
 .kv{opacity:.42;filter:blur(9px);animation:lk .8s steps(2) infinite}.mv{animation-direction:reverse}.ekip{animation:gel 1.9s cubic-bezier(.2,.75,.25,1) both}@keyframes gel{from{transform:translateX(-420px)}}
 .bnt{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.bn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-height:196px;padding:17px 10px 0;border-radius:22px;overflow:hidden;text-align:center}.bn:active{filter:brightness(.93)}.bt b{display:block;font-size:1.13em;line-height:1.2;font-weight:780}.bt small{display:block;font-size:14px;line-height:1.35;margin-top:3px;text-wrap:balance}
@@ -622,7 +622,7 @@ function anaSayfa(){
   const D=el('section','gok '+G[0]);D.style.background=`linear-gradient(${G[1]},${G[2]} 58%,${G[3]})`;
   if(gc){const y=el('div','yld');let s='';for(let i=0;i<46;i++)s+=`<circle cx="${(i*137)%1400}" cy="${(i*53)%210}" r="${i%5?1.1:1.8}"/>`;y.innerHTML=`<svg viewBox="0 0 1400 220" preserveAspectRatio="xMidYMin slice" aria-hidden="true" fill="#fff">${s}</svg>`;D.append(y)}
   const f=el('img');f.src=BYR;f.alt='Dalgalanan Türk bayrağı';f.width=780;f.height=551;
-  D.append(f,el('h1','','Türk Polis Teşkilatı'),el('p','est','Kuruluş: 10 Nisan 1845'),sehir(gc));out.append(D,geriSayim());
+  D.append(f,el('h1','','Polis Bilgi'),el('p','est','Resmî uygulama değildir. İşlemden önce resmî metne bakın.'),sehir(gc));out.append(D,geriSayim());
   alt('Görev başında');
   const kt=(c,t,s,h,...k)=>btn('bn '+c,()=>go(h),h2(t,s),...k),h2=(t,s)=>h('span','bt',el('b','',t),el('small','',s));
   const pol=el('div','pol');pol.innerHTML=`<svg viewBox="-46 -30 110 128" aria-hidden="true">${insan(0,2,{p:'telsiz'})}</svg>`;
@@ -631,8 +631,7 @@ function anaSayfa(){
   g.append(kt('gen lac','Müdahale rehberi',OLAY.s.length+' durumda yetkin, adımların, süre ve ceza','olaylar',pol),kt('kob','Vatandaşa haklarını oku',DIL.length+' dilde, sesli','arac/hak',cizim('hak')),kt('pet','Yabancı vatandaşla iletişim','Hazır cümleler','arac/dil',cizim('dil')),kt('alt','Evrak örnekleri',EVR.s.filter(x=>x.f).length+' dolu örnek, boş form','evraklar',cizim('evrak')),kt('trf','Trafik cezaları','Tutar, puan, süre','tceza',cizim('trafik')),kt('gen kir','İlk yardım','Kalp masajı, kanama, boğulma','rehber/'+s,ekg));out.append(g);
   alt('Canlandırmalı örnekler');const C=el('div','kay');for(const[id,t,o,A]of CAN)C.append(btn('ck',()=>go('canli/'+id),sahne(A[0],1),el('b','',t),el('small','',o)));out.append(C);
   alt('Kanun rafı');const R=el('div','kay raf'),K=Object.values(KAT).flatMap(k=>k[3]).map(k=>MB.get(k)).filter(T=>T?.no);K.forEach((T,i)=>{const b=btn('kit '+KAT[MK(T)][1],()=>go(T.id),el('b','',num(T)),el('span','',T.kisa.replace(/ Kanunu$/,'')));b.style.height=176+[14,0,24,6,18,2,10][i%7]+'px';b.setAttribute('aria-label',num(T)+' '+T.kisa);R.append(b)});out.append(h('div','rafk',R),btn('go',()=>go('mevzuat'),el('span','','Bütün mevzuat'),ico(OK,20)));
-  if(ORG){alt('Teşkilat');const P=el('section','tsk'),S=el('div','kay');for(const r of[...ranks().querySelectorAll('.rc')].reverse()){r.querySelector('small')?.remove();const b=btn('rb1',()=>go('teskilat/'+ORG.s.findIndex(x=>/^Rütbe/.test(x.t))),...r.childNodes);S.append(b)}P.append(S);const L=el('div','tl');ORG.s.forEach((x,i)=>L.append(btn('',()=>go('teskilat/'+i),ico(TI[i],20),el('span','',x.t))));P.append(L);out.append(P)}
-  out.append(el('p','note','Meslektaşlar için hazırlanmış kişisel çalışma uygulamasıdır, resmî bir kurum uygulaması değildir.'))}
+  if(ORG){alt('Teşkilat');const P=el('section','tsk'),S=el('div','kay');for(const r of[...ranks().querySelectorAll('.rc')].reverse()){r.querySelector('small')?.remove();const b=btn('rb1',()=>go('teskilat/'+ORG.s.findIndex(x=>/^Rütbe/.test(x.t))),...r.childNodes);S.append(b)}P.append(S);const L=el('div','tl');ORG.s.forEach((x,i)=>L.append(btn('',()=>go('teskilat/'+i),ico(TI[i],20),el('span','',x.t))));P.append(L);out.append(P)}}
 SAY.mevzuat=mevzuat;
 const pos={};let key='';
 function route(){
