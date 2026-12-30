@@ -1,4 +1,4 @@
-const V="pb-51da01b786",T="pbm-39c2128f5b",F=["./", "app.css", "app.js", "data/a.js", "data/b1.js", "data/b2.js", "data/b3.js", "data/b4.js", "data/lisans.js", "data/mi.js", "g/bayrakK.webp", "g/in-ext.woff2", "g/in.woff2", "kur.js", "manifest.webmanifest", "on.js", "simge/192.png", "simge/32.png", "simge/512.png", "simge/apple-180.png", "simge/maske-512.png", "sitemap.xml"];
+const V="pb-dbbaf818cd",T="pbm-39c2128f5b",F=["./", "app.css", "app.js", "data/a.js", "data/b1.js", "data/b2.js", "data/b3.js", "data/b4.js", "data/lisans.js", "data/mi.js", "g/bayrakK.webp", "g/in-ext.woff2", "g/in.woff2", "kur.js", "manifest.webmanifest", "on.js", "simge/192.png", "simge/32.png", "simge/512.png", "simge/apple-180.png", "simge/maske-512.png", "sitemap.xml"];
 const al=u=>new Request(u,{cache:'reload'});
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(al))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const k=await caches.keys();let L=[];
