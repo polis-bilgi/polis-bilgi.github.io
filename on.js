@@ -1,0 +1,1 @@
+window.PWA=1;setTimeout(function(){var e=document.getElementById("ic");if(!e.children.length)e.innerHTML="<p style=\"padding:90px 24px;font:17px/1.6 sans-serif\">Sayfa açılamadı. İnternet bağlantını kontrol et, telefonunun tarayıcısını (Safari veya Chrome) güncelle ve yeniden dene.</p>"},12000)
